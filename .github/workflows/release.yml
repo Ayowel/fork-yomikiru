@@ -121,13 +121,16 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Install dpkg-deb for pacman package creation
+      - name: Install dpkg-deb (for pacman) and rpm (for rpm) package creation
         run: |
           sudo apt-get update
-          sudo apt-get install -y dpkg-dev
+          sudo apt-get install -y dpkg-dev rpm
 
       - name: forge make deb
         run: pnpm make:deb
+
+      - name: forge make rpm
+        run: pnpm make:rpm
 
       - name: Set version
         id: version
